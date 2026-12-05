@@ -79,13 +79,26 @@
       });
     });
 
+    // 額面ごとに発行枚数が少ない順に並べ、累積出現率でレア度を判定
+    var rarityById = {};
+    DENOMS.forEach(function (denom) {
+      var group = rawList
+        .filter(function (c) { return c.denom === denom; })
+        .sort(function (a, b) { return a.mintage - b.mintage; });
+      var total = totals[denom] || 1;
+      var cumProb = 0;
+
+      group.forEach(function (c) {
+        cumProb += c.mintage / total;
+        if (cumProb <= 0.001) rarityById[c.id] = "SSR";
+        else if (cumProb <= 0.01) rarityById[c.id] = "SR";
+        else if (cumProb <= 0.10) rarityById[c.id] = "R";
+        else rarityById[c.id] = "N";
+      });
+    });
+
     coins = rawList.map(function (c) {
       var prob = c.mintage / totals[c.denom];
-      var rarity = "N";
-      if (prob <= 0.005) rarity = "SSR";
-      else if (prob <= 0.02) rarity = "SR";
-      else if (prob <= 0.05) rarity = "R";
-
       var item = {
         id: c.id,
         era: c.era,
@@ -95,7 +108,7 @@
         label: c.label,
         mintage: c.mintage,
         prob: prob,
-        rarity: rarity
+        rarity: rarityById[c.id] || "N"
       };
       coinMap[item.id] = item;
       return item;

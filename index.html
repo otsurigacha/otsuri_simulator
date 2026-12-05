@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>お釣りガチャ｜テージー風コインアルバム＆3D硬貨ビューア</title>
+  <title>お釣りガチャ｜コインアルバム＆3D硬貨ビューア</title>
   <link rel="stylesheet" href="style.css" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="お釣りガチャ｜テージー風コインアルバム＆3D硬貨ビューア" />
+  <meta property="og:title" content="お釣りガチャ｜コインアルバム＆3D硬貨ビューア" />
   <meta property="og:description" content="現金決済のお釣り硬貨を造幣局の発行枚数で格付け！引いた硬貨はアルバム収納＆3D回転観察できます。" />
   <meta property="og:url" content="https://otsurigacha.github.io/otsuri_simulator/" />
   <meta property="og:image" content="https://otsurigacha.github.io/otsuri_simulator/ogp.jpg" />
@@ -21,7 +21,7 @@
     <header class="header-card">
       <div class="header-row">
         <div>
-          <span class="pill-tag">TEJI ALBUM &amp; 3D COIN GACHA</span>
+          <span class="pill-tag">COIN ALBUM &amp; 3D COIN GACHA</span>
           <h1>お釣りガチャ</h1>
         </div>
         <button type="button" id="btnSound" class="btn-sound">🔊 ON</button>
@@ -42,7 +42,7 @@
       <section class="card">
         <p class="intro-text">
           現金決済のお釣り硬貨を「造幣局の発行枚数」で格付け！<br />
-          引いた硬貨はテージー風コインアルバムに収納＆<strong>3D回転観察</strong>できます。
+          引いた硬貨はコインアルバムに収納＆<strong>3D回転観察</strong>できます。
         </p>
 
         <button type="button" id="btnPull1000" class="btn-gacha btn-1000">
@@ -95,29 +95,29 @@
         <div class="legend-grid">
           <div class="legend-card rarity-SSR">
             <span class="r-tag tag-SSR">SSR</span>
-            <strong style="margin-left:4px;">0.5%以下</strong>
-            <div style="font-size:10px; color:#64748b;">昭和62年500円・令和3年1円など</div>
+            <strong style="margin-left:4px;">上位 0.1%以下</strong>
+            <div style="font-size:10px; color:#64748b;">昭和62年500円・平成13年100円など</div>
           </div>
           <div class="legend-card rarity-SR">
             <span class="r-tag tag-SR">SR</span>
-            <strong style="margin-left:4px;">0.5%〜2.0%</strong>
-            <div style="font-size:10px; color:#64748b;">昭和64年10円・平成13年100円など</div>
+            <strong style="margin-left:4px;">上位 1%以下</strong>
+            <div style="font-size:10px; color:#64748b;">昭和64年500円・昭和62年50円など</div>
           </div>
           <div class="legend-card rarity-R">
             <span class="r-tag tag-R">R</span>
-            <strong style="margin-left:4px;">2.0%〜5.0%</strong>
-            <div style="font-size:10px; color:#64748b;">昭和30年10円・昭和64年100円など</div>
+            <strong style="margin-left:4px;">上位 10%以下</strong>
+            <div style="font-size:10px; color:#64748b;">発行枚数が少なめのレア年号</div>
           </div>
           <div class="legend-card rarity-N">
             <span class="r-tag tag-N">N</span>
-            <strong style="margin-left:4px;">5.0%超</strong>
+            <strong style="margin-left:4px;">その他</strong>
             <div style="font-size:10px; color:#64748b;">流通量の多い定番年号</div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ==================== TAB 2: TEJI COIN ALBUM ==================== -->
+    <!-- ==================== TAB 2: COIN ALBUM ==================== -->
     <section id="viewAlbum" class="hidden">
       <div class="era-tabs" role="tablist" aria-label="元号別コインアルバム">
         <button type="button" class="era-book-tab showa active" data-era="showa">
@@ -199,7 +199,7 @@
           📖
           <span id="navNewDot" class="tab-badge hidden">NEW</span>
         </span>
-        <span style="font-size:12px;">図鑑</span>
+        <span style="font-size:12px;">アルバム</span>
       </button>
     </div>
   </nav>

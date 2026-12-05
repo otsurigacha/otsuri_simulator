@@ -461,7 +461,7 @@
     } else if (
       (yInfo.era === "平成" && yInfo.num >= 12) ||
       (yInfo.era === "令和" && yInfo.num <= 2) ||
-      (yInfo.era === "令和" && yInfo.num === 3 && /旧|ニッケル/.test(yInfo.raw))
+      (yInfo.era === "令和" && yInfo.num === 3 && !/バイカラー/.test(yInfo.raw))
     ) {
       type500 = "nickel_brass"; // 2代目：ニッケル黄銅貨（平成12年〜令和3年旧）
     }
