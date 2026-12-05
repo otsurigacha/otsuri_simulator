@@ -991,21 +991,25 @@
       return RARITY_RANK[a.rarity] - RARITY_RANK[b.rarity];
     })[0];
     var ownedCount = coins.filter(function (c) { return ownedSet.has(c.id); }).length;
+    var shareUrl = window.location.origin + window.location.pathname;
     var text =
       "お釣りガチャで【" + best.rarity + " " + best.denom + "円玉（" + best.label + "）】をGET！\n" +
       "今回の排出：" + lastDrawn.length + "枚 ／ 図鑑収録：" + ownedCount + "/" + coins.length + "種\n" +
       "#お釣りガチャ";
 
-    var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+    var url =
+      "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) +
+      "&url=" + encodeURIComponent(shareUrl);
     var win = null;
     try {
       win = window.open(url, "_blank", "noopener,noreferrer");
     } catch (e) {}
 
     if (!win) {
+      var copyText = text + "\n" + shareUrl;
       try {
         var ta = document.createElement("textarea");
-        ta.value = text;
+        ta.value = copyText;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
@@ -1014,7 +1018,7 @@
         document.body.removeChild(ta);
       } catch (e) {}
       var toast = document.getElementById("shareToast");
-      toast.textContent = "📋 ポスト用テキストをコピーしました！\n" + text;
+      toast.textContent = "📋 ポスト用テキストをコピーしました！\n" + copyText;
       toast.classList.remove("hidden");
     }
   }
